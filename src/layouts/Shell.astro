@@ -20,9 +20,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'LodgingBusiness', name:
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-black">Skip to content</a>
   <!-- Desktop: vertical depth gauge. Mobile: a compact horizontal gauge. -->
-  <nav aria-label="Depth gauge" class="fixed bottom-3 left-1/2 z-40 -translate-x-1/2 rounded-full bg-[#06182a]/92 px-2 py-1.5 text-[#e4f1f7] backdrop-blur-xl md:inset-y-0 md:bottom-auto md:left-0 md:flex md:w-24 md:translate-x-0 md:flex-col md:items-center md:justify-center md:rounded-none md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-0">
+  <nav aria-label="Depth gauge" class="fixed bottom-3 left-1/2 z-40 -translate-x-1/2 rounded-full bg-[#06182a]/92 px-2 py-1.5 text-[#e4f1f7] backdrop-blur-xl md:top-40 md:bottom-auto md:left-0 md:w-24 md:translate-x-0 md:rounded-none md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-0">
     <a href="/" class="hidden font-display text-lg font-semibold md:absolute md:left-6 md:top-6 md:block" style="color:var(--fg)">Dagat</a>
-    <div class="relative flex gap-1 md:block md:h-[24rem] md:w-px md:gap-0 md:bg-[var(--gauge)]/30" id="gauge" data-cur={cur}>
+    <div class="relative flex gap-1 md:mx-auto md:block md:h-[24rem] md:w-px md:gap-0 md:bg-[var(--gauge)]/30" id="gauge" data-cur={cur}>
       <span class="gauge-mark pointer-events-none absolute hidden h-3 w-3 -translate-x-[5.5px] rounded-full bg-[var(--acc)] md:block" id="mark" style={`top:0;transform:translate(-5.5px, calc(${cur} * 8rem - 6px))`}></span>
       {site.levels.map(([d, l, h], i) => (
         <a href={h} aria-current={i === cur ? 'page' : undefined} class="block rounded-full px-3 py-2 text-xs font-semibold md:absolute md:left-4 md:w-20 md:rounded-none md:px-0 md:py-0 md:text-sm md:aria-[current=page]:font-bold md:aria-[current=page]:text-[var(--acc)] aria-[current=page]:bg-[#2fd0a0] aria-[current=page]:text-[#04201a] md:aria-[current=page]:bg-transparent" style={`--y:${i * 8}rem`} data-i={i}>

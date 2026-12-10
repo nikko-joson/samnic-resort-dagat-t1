@@ -1,0 +1,6 @@
+---
+import { icons } from '../icons';
+const { name, class: cls = 'h-6 w-6' } = Astro.props;
+const svg = (icons[name] ?? '').replace('<svg ', `<svg aria-hidden="true" class="${cls}" `);
+---
+<Fragment set:html={svg} />

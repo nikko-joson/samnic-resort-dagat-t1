@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+const parts = [
+  ['What we collect', 'Only what you type into the inquiry form: your name, mobile number, preferred date, guest count and message.'],
+  ['Why we collect it', 'To reply to your inquiry and confirm your booking. We do not sell your information or use it for unrelated marketing.'],
+  ['How long we keep it', 'For as long as needed to handle your booking and for record keeping required by law, then it is deleted.'],
+  ['Your rights', 'Under the Data Privacy Act of 2012 you may ask to see, correct or delete your data. Contact us using the details in the footer.'],
+];
+---
+<Base title="Privacy notice" description={`Privacy notice for ${site.name}.`}>
+  <PageHead title="Privacy notice" lead="This is a sample notice for a concept site. A real client site would carry their own reviewed text." />
+  <div class="mx-auto max-w-3xl space-y-8 px-5 pb-24">{parts.map(([h, t]) => <section><h2 class="text-2xl">{h}</h2><p class="mt-2 text-muted">{t}</p></section>)}</div>
+</Base>

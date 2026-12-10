@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+const { href, variant = 'primary', label, type } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag href={href} type={href ? undefined : (type ?? 'button')} class={`btn btn-${variant} group`}>
+  <span>{label}</span>
+  {variant === 'primary' && <span class="btn-orb"><Icon name="arrow" class="h-4 w-4 transition duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-px" /></span>}
+</Tag>

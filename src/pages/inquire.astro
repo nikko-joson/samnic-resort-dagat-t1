@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { site } from '../data/site';
+---
+<Base title="Inquire" description={`Send an inquiry to ${site.name}.`}>
+  <PageHead title={site.inquireTitle} lead="One form. We reply within a day with availability and your exact total." />
+  <div class="mx-auto max-w-3xl px-5 pb-24"><InquiryForm site={site} /></div>
+</Base>

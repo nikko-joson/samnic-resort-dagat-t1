@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+---
+<Base title="FAQ" description={`Common questions about ${site.name}.`}>
+  <PageHead title="Good to know before you come." />
+  <div class="mx-auto max-w-3xl px-5 pb-24"><Faq items={site.faqs} /><div class="mt-12"><Button href="/inquire" label={site.cta} /></div></div>
+</Base>

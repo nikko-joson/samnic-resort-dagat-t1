@@ -1,0 +1,23 @@
+---
+import Button from './Button.astro';
+const { site } = Astro.props;
+---
+<form id="inq" novalidate class="grid gap-5 rounded-[2rem] bg-surface p-6 ring-1 ring-line md:grid-cols-2 md:p-9">
+  <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" required autocomplete="name" /><p class="err" data-for="f-name">Please enter your name.</p></div>
+  <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" required inputmode="tel" autocomplete="tel" /><p class="err" data-for="f-phone">Please enter a mobile number we can call.</p></div>
+  <div class="field"><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date" required /><p class="err" data-for="f-date">Please choose a date.</p></div>
+  <div class="field"><label for="f-guests">Number of guests</label><input id="f-guests" name="guests" type="number" min="1" required /><p class="err" data-for="f-guests">Please enter how many guests.</p></div>
+  <div class="field md:col-span-2"><label for="f-type">What do you need?</label><select id="f-type" name="type">{site.formOptions.map((o) => <option>{o}</option>)}</select></div>
+  <div class="field md:col-span-2"><label for="f-msg">Anything else we should know?</label><textarea id="f-msg" name="msg" rows="3"></textarea></div>
+  <p class="text-sm text-muted md:col-span-2">By sending this form you agree that we may contact you about your inquiry, as described in our <a class="underline" href="/privacy">privacy notice</a> under the Data Privacy Act of 2012.</p>
+  <div class="md:col-span-2"><Button type="submit" label={site.cta} /></div>
+  <p id="ok" role="status" class="hidden rounded-2xl bg-accent-soft p-4 text-sm text-fg md:col-span-2">This is a sample form. No message was sent.</p>
+</form>
+<script is:inline>
+  const f = document.getElementById('inq');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault(); let ok = true;
+    f.querySelectorAll('[required]').forEach((el) => { const bad = !el.value.trim(); el.setAttribute('aria-invalid', bad); f.querySelector(`.err[data-for="${el.id}"]`).style.display = bad ? 'block' : 'none'; if (bad) ok = false; });
+    document.getElementById('ok').classList.toggle('hidden', !ok);
+  });
+</script>

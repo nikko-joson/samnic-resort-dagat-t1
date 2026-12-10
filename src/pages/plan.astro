@@ -1,0 +1,36 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+<Shell title="Plan" level={3}>
+  <section class="max-w-3xl px-5 pb-12 pt-24 md:px-12 md:pt-32">
+    <h1 class="reveal text-5xl md:text-7xl">Plan your dive trip.</h1>
+    <p class="muted mt-4">One form. We reply within a day with dates and your total.</p>
+    <form id="f" novalidate class="mt-10 space-y-6">
+      <div><label for="n" class="mb-2 block font-semibold">Full name</label><input id="n" required autocomplete="name" class="field" /><p class="err" hidden></p></div>
+      <div><label for="m" class="mb-2 block font-semibold">Mobile number</label><input id="m" required inputmode="tel" autocomplete="tel" class="field" /><p class="err" hidden></p></div>
+      <div class="grid gap-6 md:grid-cols-2"><div><label for="k" class="mb-2 block font-semibold">What for</label><select id="k" class="field">{site.formOptions.map((o) => <option>{o}</option>)}</select></div><div><label for="d" class="mb-2 block font-semibold">Preferred date</label><input id="d" type="date" required class="field" /><p class="err" hidden></p></div></div>
+      <div><label for="g" class="mb-2 block font-semibold">Number of guests</label><input id="g" type="number" min="1" required class="field" /><p class="err" hidden></p></div>
+      <p class="muted text-sm">By sending this you agree to our <a href="/privacy" class="link">privacy notice</a> under the Data Privacy Act of 2012.</p>
+      <button class="btn" type="submit">Send inquiry<span class="orb"><Icon name="arrow" /></span></button>
+    </form>
+    <p id="ok" hidden class="card mt-8 rounded-[2rem] p-6">Thank you. This is a sample form, so nothing was sent.</p>
+  </section>
+  <section class="max-w-3xl px-5 pb-24 md:px-12">
+    <h2 class="reveal text-3xl md:text-4xl">Before you book.</h2>
+    <div class="mt-6 space-y-3">{site.faqs.map(([q, a]) => <details class="card rounded-[1.5rem] p-1"><summary class="flex items-center justify-between gap-4 rounded-[1.25rem] px-5 py-4 font-semibold"><span>{q}</span><span class="plus acc"><Icon name="plus" class="h-6 w-6" /></span></summary><p class="muted px-5 pb-5">{a}</p></details>)}</div>
+    <h2 class="reveal mt-16 text-3xl md:text-4xl">Getting here.</h2>
+    <p class="muted mt-2">About 2 hr 30 min from Manila. Sample address for this concept.</p>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">{site.routes.map(([t, d]) => <div><h3 class="text-xl font-semibold" style="font-family:var(--font-sans)">{t}</h3><p class="muted mt-1">{d}</p></div>)}</div>
+    <h2 class="reveal mt-16 text-3xl md:text-4xl">Best months.</h2>
+    <p class="muted mt-2">Calm and clear from November to June. July to October brings rain and swell.</p>
+    <ul class="mt-6 grid grid-cols-6 gap-2 md:grid-cols-12">{site.months.map(([m, s]) => <li class="rounded-2xl py-4 text-center text-sm font-bold" style={`background:color-mix(in srgb,var(--acc) ${s * 22}%,var(--card));color:var(--fg)`}>{m}</li>)}</ul>
+  </section>
+  <script is:inline>
+    const f = document.getElementById('f');
+    f.addEventListener('submit', (e) => { e.preventDefault(); let bad = false;
+      f.querySelectorAll('[required]').forEach((i) => { const p = i.parentElement.querySelector('.err'); const miss = !i.value.trim(); i.setAttribute('aria-invalid', miss); p.hidden = !miss; p.textContent = miss ? 'Please fill this in.' : ''; if (miss) bad = true; });
+      if (!bad) { f.hidden = true; document.getElementById('ok').hidden = false; } });
+  </script>
+</Shell>

@@ -1,6 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import Button from '../components/Button.astro';
-import { site } from '../data/site';
+import Shell from '../layouts/Shell.astro';
 ---
-<Base title="Page not found"><div class="mx-auto grid min-h-[70dvh] max-w-3xl content-center px-5 pt-24"><h1 class="text-5xl md:text-6xl">That page is not here.</h1><p class="mt-4 text-muted">Try the rates or head back home.</p><div class="mt-8"><Button href="/" label="Back to home" /></div></div></Base>
+<Shell title="Not found" level={0}><section class="grid min-h-[80dvh] content-center px-5 md:px-12"><h1 class="text-5xl">Too deep. Nothing here.</h1><p class="mt-6"><a href="/" class="link">Back to the surface</a></p></section></Shell>

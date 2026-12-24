@@ -1,7 +1,7 @@
 export const site = {
   name: 'Dagat Dive Resort',
   url: 'https://samnic-resort-dagat-t1.pages.dev',
-  description: 'Dive and snorkel resort in Mabini, Batangas. Sample concept by Samnic Digital.',
+  description: 'Dive and snorkel resort in Mabini, Batangas. Concept design by Samnic Digital.',
   cta: 'Plan my dive',
   footNote: 'Dive packages, snorkel trips and sea-view rooms in Mabini, Batangas.',
   levels: [['0 m', 'Surface', '/'], ['10 m', 'Dives', '/dives'], ['20 m', 'Stay', '/stay'], ['30 m', 'Plan', '/plan']],

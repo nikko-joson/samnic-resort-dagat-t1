@@ -29,7 +29,7 @@ import { site } from '../data/site';
     <div class="absolute inset-0 -z-10 bg-[#06182a]/70"></div>
     <div class="grid w-full gap-10 md:grid-cols-2 md:items-center">
       <div class="reveal text-white"><h2 class="text-4xl md:text-6xl">Sleep above the reef.</h2><p class="mt-4 max-w-[38ch] text-white/85">Sea View rooms open to the water, breakfast included.</p><div class="mt-8"><a href="/stay" class="btn" style="--btn:#2fd0a0;--btn-fg:#04201a">See the rooms<span class="orb"><Icon name="arrow" /></span></a></div></div>
-      <dl class="card reveal rounded-[2rem] p-2"><div class="rounded-[1.5rem] px-6 py-2">{site.rooms.map(([n, g, p]) => <div class="flex items-baseline justify-between gap-6 py-5" style="border-bottom:1px solid var(--line)"><dt class="text-lg">{n}<span class="muted ml-2 text-sm">{g}</span></dt><dd class="font-display text-2xl font-semibold acc">{p}</dd></div>)}</div></dl>
+      <div class="card reveal rounded-[2rem] p-2"><dl class="rounded-[1.5rem] px-6 py-2">{site.rooms.map(([n, g, p]) => <div class="flex items-baseline justify-between gap-6 py-5" style="border-bottom:1px solid var(--line)"><dt class="text-lg">{n}<span class="muted ml-2 text-sm">{g}</span></dt><dd class="font-display text-2xl font-semibold acc">{p}</dd></div>)}</dl></div>
     </div>
   </section>
 
